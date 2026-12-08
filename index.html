@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ebden Medical Centre | Komani (Queenstown), Eastern Cape</title>
+  <meta name="description" content="Ebden Medical Centre brings together 11 independent healthcare practices at 26 Ebden Street, Komani (Queenstown). Explore medical, mental health, rehabilitation and allied healthcare services.">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <style>
+    :root {
+      --ebden-blue: #3b79b5;
+      --ebden-blue-hover: #2b5f92;
+      --ebden-red: #cf3336;
+      --ebden-red-hover: #ad2426;
+      --ebden-light-bg: #f8fafc;
+      --ebden-card-border: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--ebden-light-bg);
+      color: #334155;
+    }
+
+    /* Navbar & Logo Styling */
+    .navbar-logo-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo-img {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+    }
+    .logo-text {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--ebden-blue);
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-link {
+      color: #475569;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-link:hover {
+      color: var(--ebden-blue);
+    }
+
+    /* Buttons */
+    .btn-ebden-red {
+      background-color: var(--ebden-red);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-ebden-red:hover {
+      background-color: var(--ebden-red-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .btn-ebden-blue {
+      background-color: var(--ebden-blue);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-ebden-blue:hover {
+      background-color: var(--ebden-blue-hover);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* Hero Section */
+    .hero-wrapper {
+      background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%);
+      padding: 80px 0 90px;
+      border-bottom: 1px solid var(--ebden-card-border);
+    }
+    .hero-message {
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--ebden-blue);
+    }
+    .hero-message .bi {
+      font-size: 4rem;
+    }
+    .hero-photo {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      object-position: center 55%;
+      border-radius: 1rem;
+      box-shadow: 0 16px 32px rgba(0,0,0,0.12);
+    }
+    .contact-photo {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 1rem;
+    }
+
+    /* Practitioner Cards */
+    .practitioner-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid var(--ebden-card-border);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .practitioner-img {
+      height: 420px;
+      object-fit: cover;
+      object-position: center 40%;
+      width: 100%;
+    }
+    .practice-email {
+      display: block;
+      margin-top: auto;
+      overflow-wrap: anywhere;
+    }
+    .receptionist-note {
+      color: #64748b;
+      font-size: 0.875rem;
+      margin: 0 0 1rem;
+    }
+    .receptionist-note i {
+      color: var(--ebden-blue);
+    }
+    .receptionist-note strong {
+      color: #334155;
+    }
+    .practitioner-icon-panel {
+      height: 145px;
+      background: linear-gradient(135deg, #e2f0fd, #f8fafc);
+      color: var(--ebden-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .practitioner-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 32px rgba(59, 121, 181, 0.15);
+      border-color: var(--ebden-blue);
+    }
+
+    .badge-specialty {
+      background-color: #fde8e8;
+      color: var(--ebden-red);
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+
+    .service-box {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid var(--ebden-card-border);
+      padding: 32px 24px;
+      transition: transform 0.2s ease;
+    }
+    .service-box:hover {
+      transform: translateY(-3px);
+    }
+    .icon-wrapper {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background-color: #e2f0fd;
+      color: var(--ebden-blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .contact-card,
+    .contact-image-frame {
+      background: #ffffff;
+      border-radius: 20px;
+      border: 1px solid var(--ebden-card-border);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+    }
+    .contact-image-frame {
+      overflow: hidden;
+    }
+    @media (min-width: 992px) {
+      .contact-image-frame {
+        height: 100%;
+        min-height: 320px;
+      }
+      .contact-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+    .modal-header {
+      border-bottom: 0;
+    }
+    .modal-footer {
+      border-top: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm py-2">
+    <div class="container">
+      
+      <!-- Navbar Brand Logo & Text -->
+      <a class="navbar-logo-container d-flex align-items-center gap-2 text-decoration-none" href="#">
+        <img src="assets/logo.png" alt="Ebden Medical Centre Logo" class="logo-img" onerror="this.style.display='none'">
+        <span class="logo-text">EBDEN MEDICAL<br><span style="font-size: 0.85rem; font-weight: 700; color: var(--ebden-blue);">CENTRE</span></span>
+      </a>
+      
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center gap-lg-4">
+          <li class="nav-item"><a class="nav-link" href="#about">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="#practitioners">Practitioners (11)</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item ms-lg-2">
+            <a class="btn btn-ebden-red rounded-pill px-4 py-2" href="#contact">Contact a Practice</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-wrapper">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 text-center text-lg-start">
+          <span class="badge bg-danger-subtle text-danger px-3 py-2 rounded-pill fw-semibold mb-3">
+            <i class="bi bi-heart-pulse-fill me-1"></i> 11 Independent Practices Under One Roof
+          </span>
+          <h1 class="display-4 fw-bold text-dark lh-sm mb-3">Comprehensive Healthcare in Komani (Queenstown), Eastern Cape</h1>
+          <p class="lead text-muted mb-4">Bringing together 11 independent healthcare practices at 26 Ebden Street. Offering medical, psychological, rehabilitative, and allied healthcare services for individuals and families.</p>
+          <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+            <a href="#practitioners" class="btn btn-ebden-blue btn-lg rounded-pill px-4 py-2 fs-6">Explore Our 11 Practices</a>
+            <a href="#contact" class="btn btn-outline-secondary btn-lg rounded-pill px-4 py-2 fs-6">Get Directions</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <figure class="m-0">
+            <img src="assets/ebden-centre-hero.png" class="hero-photo" alt="Ebden Medical Centre building at 26 Ebden Street">
+            <figcaption class="text-muted small text-center mt-2">Your local healthcare centre in Komani (Queenstown)</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="py-5 bg-white">
+    <div class="container py-4">
+      <div class="row justify-content-center text-center">
+        <div class="col-lg-9">
+          <h2 class="fw-bold mb-3" style="color: var(--ebden-blue);">About Ebden Medical Centre</h2>
+          <p class="fs-5 text-muted leading-relaxed mb-3">
+            Ebden Medical Centre is a multidisciplinary healthcare facility at 26 Ebden Street in Komani (Queenstown), Eastern Cape, bringing together 11 independent practices under one roof. The practices include a general practitioner, specialist psychiatrist, counselling psychologist, physiotherapist, two occupational therapy practices, podiatrist, dietitian, speech therapist, medical orthotist and prosthetist, and certified diabetes educator. Together, we offer medical, psychological, rehabilitative and allied healthcare to individuals and families in Komani (Queenstown) and surrounding areas.
+          </p>
+          <p class="fs-5 text-muted leading-relaxed mb-0">
+            Our holistic, patient-centred approach recognises the connections between physical health, mental wellbeing and functional independence. Collaboration across practices gives patients convenient access to diverse expertise in one location. We are committed to promoting health, restoring function, supporting wellbeing and improving quality of life through accessible, compassionate and comprehensive care.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practitioners Section (All 11 Practices) -->
+  <section id="practitioners" class="py-5">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold" style="color: var(--ebden-blue);">Our 11 Independent Healthcare Practices</h2>
+        <p class="text-muted fs-5">Explore each practice and use its email link to make an enquiry. When you arrive, ask for the receptionist named on the practice card.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- 1. General Practitioner -->
+        <div class="col-md-6 col-lg-4">
+          <div class="practitioner-card h-100 d-flex flex-column">
+            <img src="assets/dr-fuzani.png" class="practitioner-img" alt="Dr E.Z Fuzani, General Practitioner">
+            <div class="p-4 d-flex flex-column flex-grow-1 text-center">
+              <span class="badge badge-specialty mb-2 px-3 py-1 rounded-pill align-self-center">General Practice</span>
+              <h5 class="fw-bold text-dark mb-1">Dr E.Z Fuzani</h5>
+              <p class="text-muted small mb-3">General Practitioner</p>
+              <p class="receptionist-note"><i class="bi bi-person-lines-fill me-1" aria-hidden="true"></i>Ask for <strong>Nomkhango</strong> at reception</p>
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill mt-auto" data-bs-toggle="modal" data-bs-target="#drFuzaniModal">
+                View Full Profile
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Specialist Psychiatrist -->
+        <div class="col-md-6 col-lg-4">
+          <div class="practitioner-card h-100 d-flex flex-column">
+            <img src="assets/dr-khanya-mona.png" class="practitioner-img" alt="Dr Khanya Mona, Specialist Psychiatrist">
+            <div class="p-4 d-flex flex-column flex-grow-1 text-center">
+              <span class="badge badge-specialty mb-2 px-3 py-1 rounded-pill align-self-center">Psychiatry</span>
+              <h5 class="fw-bold text-dark mb-1">Dr. Khanya Mona</h5>
+              <p class="text-muted small mb-3">Specialist Psychiatrist</p>
+              <p class="receptionist-note"><i class="bi bi-person-lines-fill me-1" aria-hidden="true"></i>Ask for <strong>Ndoni</strong> at reception</p>
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill mt-auto" data-bs-toggle="modal" data-bs-target="#khanyaMonaModal">
+                View Full Profile
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Counseling Psychologist -->
+        <div class="col-md-6 col-lg-4">
+          <div class="practitioner-card h-100 d-flex flex-column">
+            <img src="assets/thando-potso.png" class="practitioner-img" alt="Thando Potso, Counseling Psychologist">
+            <div class="p-4 d-flex flex-column flex-grow-1 text-center">
+              <span class="badge badge-specialty mb-2 px-3 py-1 rounded-pill align-self-center">Psychology</span>
+              <h5 class="fw-bold text-dark mb-1">Thando Potso</h5>
+              <p class="text-muted small mb-3">Counseling Psychologist</p>
+              <p class="receptionist-note"><i class="bi bi-person-lines-fill me-1" aria-hidden="true"></i>Ask for <strong>Ndoni</strong> at reception</p>
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill mt-auto" data-bs-toggle="modal" data-bs-target="#thandoPotsoModal">
+                View Full Profile
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Physiotherapist -->
+        <div class="col-md-6 col-lg-4">
+          <div class="practitioner-card h-100 d-flex flex-column">
+            <img src="assets/ttk-mohoje.png" class="practitioner-img" alt="T.T.K. Mohoje, Physiotherapist">
+            <div class="p-4 d-flex flex-column flex-grow-1 text-center">
+              <span class="badge badge-specialty mb-2 px-3 py-1 rounded-pill align-self-center">Physiotherapy</span>
+              <h5 class="fw-bold text-dark mb-1">T.T.K. Mohoje</h5>
+              <p class="text-muted small mb-3">Physiotherapist</p>
+              <p class="receptionist-note"><i class="bi bi-person-lines-fill me-1" aria-hidden="true"></i>Ask for <strong>Siziwe</strong> at reception</p>
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill mt-auto" data-bs-toggle="modal" data-bs-target="#mohojeModal">
+                View Full Profile
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Occupational Therapist: Kelly-Ann Adonis -->
+        <div class="col-md-6 col-lg-4">
+          <div class="practitioner-card h-100 d-flex flex-column">
+            <img src="assets/kelly-ann-adonis.png" class="practitioner-img" alt="Kelly-Ann Adonis, Occupational Therapist">
+            <div class="p-4 d-flex flex-column flex-grow-1 text-center">
+              <span class="badge badge-specialty mb-2 px-3 py-1 rounded-pill align-self-center">Occupational Therapy</span>
+              <h5 class="fw-bold text-dark mb-1">Kelly-Ann Adonis</h5>
+              <p class="text-muted small mb-3">Occupational Therapist</p>
+              <p class="receptionist-note"><i class="bi bi-person-lines-fill me-1" aria-hidden="true"></i>Ask for <strong>Khulezi</strong> at reception</p>
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill mt-auto" data-bs-toggle="modal" data-bs-target="#kellyAnnModal">
+                View Full Profile
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Occupational Therapists: Buqindlela & Isaacs -->
+        <div class="col-md-6 col-lg-4">
+          <div class="practitioner-card h-100 d-flex flex-column">
+            <img src="assets/buqindlela-isaacs.png" class="practitioner-img" alt="Buqindlela and Isaacs, Occupational Therapists">
+            <div class="p-4 d-flex flex-column flex-grow-1 text-center">
+              <span class="badge badge-specialty mb-2 px-3 py-1 rounded-pill align-self-center">Occupational Therapy</span>
+              <h5 class="fw-bold text-dark mb-1">Buqindlela &amp; Isaacs</h5>
+              <p class="text-muted small mb-3">Occupational Therapists</p>
+              <p class="receptionist-note"><i class="bi bi-person-lines-fill me-1" aria-hidden="true"></i>Ask for <strong>Bukiwe</strong> at reception</p>
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill mt-auto" data-bs-toggle="modal" data-bs-target="#buqindlelaIsaacsModal">
+                View Full Profile
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Podiatrist -->
+        <div class="col-md-6 col-lg-4">
+          <div class="practitioner-card h-100 d-flex flex-column">
+            <img src="assets/sl-nqoko.png" class="practitioner-img" alt="S.L. Nqoko, Podiatrist">
+            <div class="p-4 d-flex flex-column flex-grow-1 text-center">
+              <span class="badge badge-specialty mb-2 px-3 py-1 rounded-pill align-self-center">Podiatry</span>
+              <h5 class="fw-bold text-dark mb-1">S.L. Nqoko</h5>
+              <p class="text-muted small mb-3">Podiatrist</p>
+              <p class="receptionist-note"><i class="bi bi-person-lines-fill me-1" aria-hidden="true"></i>Ask for <strong>Boitumelo (Tumi)</strong> at reception</p>
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill mt-auto" data-bs-toggle="modal" data-bs-target="#nqokoModal">
+                View Full Profile
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Dietitian -->
+        <div class="col-md-6 col-lg-4">
+          <div class="practitioner-card h-100 d-flex flex-column">
+            <img src="assets/uc-norman.png" class="practitioner-img" alt="U.C. Norman, Dietitian">
+            <div class="p-4 d-flex flex-column flex-grow-1 text-center">
+              <span class="badge badge-specialty mb-2 px-3 py-1 rounded-pill align-self-center">Nutrition</span>
+              <h5 class="fw-bold text-dark mb-1">U.C. Norman</h5>
+              <p class="text-muted small mb-3">Dietitian</p>
+              <p class="receptionist-note"><i class="bi bi-person-lines-fill me-1" aria-hidden="true"></i>Ask for <strong>Khulezi</strong> at reception</p>
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill mt-auto" data-bs-toggle="modal" data-bs-target="#ucNormanModal">
+                View Full Profile
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Speech Therapist -->
+        <div class="col-md-6 col-lg-4">
+          <div class="practitioner-card h-100 d-flex flex-column">
+            <img src="assets/phiweka-mxi.png" class="practitioner-img" alt="Phiweka Mxi, Speech Therapist">
+            <div class="p-4 d-flex flex-column flex-grow-1 text-center">
+              <span class="badge badge-specialty mb-2 px-3 py-1 rounded-pill align-self-center">Speech Therapy</span>
+              <h5 class="fw-bold text-dark mb-1">Phiweka Mxi</h5>
+              <p class="text-muted small mb-3">Speech Therapist</p>
+              <p class="receptionist-note"><i class="bi bi-person-lines-fill me-1" aria-hidden="true"></i>Ask for <strong>Khulezi</strong> at reception</p>
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill mt-auto" data-bs-toggle="modal" data-bs-target="#phiwekaMxiModal">
+                View Full Profile
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10. Medical Orthotist and Prosthetist -->
+        <div class="col-md-6 col-lg-4">
+          <div class="practitioner-card h-100 d-flex flex-column">
+            <img src="assets/kwandile-fetile.png" class="practitioner-img" alt="Mr Kwandile Fetile, orthotist and prosthetist">
+            <div class="p-4 d-flex flex-column flex-grow-1 text-center">
+              <span class="badge badge-specialty mb-2 px-3 py-1 rounded-pill align-self-center">Orthotics &amp; Prosthetics</span>
+              <h5 class="fw-bold text-dark mb-1">Mr Kwandile Fetile</h5>
+              <p class="text-muted small mb-3">Medical Orthotist &amp; Prosthetist</p>
+              <p class="receptionist-note"><i class="bi bi-person-lines-fill me-1" aria-hidden="true"></i>Ask for <strong>Bukiwe</strong> at reception</p>
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill mt-auto" data-bs-toggle="modal" data-bs-target="#orthotistModal">
+                View Full Profile
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 11. Certified Diabetes Educator -->
+        <div class="col-md-6 col-lg-4">
+          <div class="practitioner-card h-100 d-flex flex-column">
+            <img src="assets/celiwe-datini.png" class="practitioner-img" alt="Sr. Celiwe Datini, Certified Diabetes Educator">
+            <div class="p-4 d-flex flex-column flex-grow-1 text-center">
+              <span class="badge badge-specialty mb-2 px-3 py-1 rounded-pill align-self-center">Diabetes Care</span>
+              <h5 class="fw-bold text-dark mb-1">Sr. Celiwe Datini</h5>
+              <p class="text-muted small mb-3">Certified Diabetes Educator</p>
+              <p class="receptionist-note"><i class="bi bi-person-lines-fill me-1" aria-hidden="true"></i>Ask for <strong>Khulezi</strong> at reception</p>
+              <button type="button" class="btn btn-outline-primary btn-sm rounded-pill mt-auto" data-bs-toggle="modal" data-bs-target="#celiweDatiniModal">
+                View Full Profile
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal fade" id="drFuzaniModal" tabindex="-1" aria-labelledby="drFuzaniModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title fs-5 fw-bold" id="drFuzaniModalLabel">Dr E.Z Fuzani</h2>
+            <p class="text-muted mb-0">General Practitioner</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>General medical consultations and screening, forensic pathology services and circumcision. J88 completions are offered.</p>
+          <a href="mailto:drfuzani@gmail.com">drfuzani@gmail.com</a>
+        </div>
+        <div class="modal-footer">
+          <a href="https://share.google/3HfSQtokF9fXKMS01" target="_blank" rel="noopener noreferrer">View Google profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="khanyaMonaModal" tabindex="-1" aria-labelledby="khanyaMonaModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title fs-5 fw-bold" id="khanyaMonaModalLabel">Dr. Khanya Mona</h2>
+            <p class="text-muted mb-0">Specialist Psychiatrist</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>A medical doctor specialising in the diagnosis, treatment and prevention of mental, emotional and behavioural disorders.</p>
+          <a href="mailto:drkmona1@gmail.com">drkmona1@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="celiweDatiniModal" tabindex="-1" aria-labelledby="celiweDatiniModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title fs-5 fw-bold" id="celiweDatiniModalLabel">Sr. Celiwe Datini</h2>
+            <p class="text-muted mb-0">Certified Diabetes Educator</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Holistic primary healthcare, preventative screening and personalised patient care, specialising in diabetes management, education and lifestyle support.</p>
+          <a href="mailto:cdatinis@gmail.com">cdatinis@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="mohojeModal" tabindex="-1" aria-labelledby="mohojeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title fs-5 fw-bold" id="mohojeModalLabel">T.T.K. Mohoje</h2>
+            <p class="text-muted mb-0">Physiotherapist</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Physiotherapy care to restore, maintain and improve physical strength, movement and wellbeing, including treatment for pain, neurological conditions, injuries and chest conditions.</p>
+          <a href="mailto:tefotk@webmail.co.za">tefotk@webmail.co.za</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="ucNormanModal" tabindex="-1" aria-labelledby="ucNormanModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title fs-5 fw-bold" id="ucNormanModalLabel">U.C. Norman</h2>
+            <p class="text-muted mb-0">Dietitian</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Nutrition care and dietary education, including assessment and support for medical and nutritional conditions.</p>
+          <a href="mailto:nutrimedicine@yahoo.com">nutrimedicine@yahoo.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="thandoPotsoModal" tabindex="-1" aria-labelledby="thandoPotsoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title fs-5 fw-bold" id="thandoPotsoModalLabel">Thando Potso</h2>
+            <p class="text-muted mb-0">Counseling Psychologist</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Counseling for individuals, couples and families, including support for depression, anxiety, grief and substance-use concerns, and scholastic assessments.</p>
+          <a href="mailto:tpotso795@gmail.com">tpotso795@gmail.com</a>
+        </div>
+        <div class="modal-footer">
+          <a href="https://share.google/ntBsrb88aWnetyRAw" target="_blank" rel="noopener noreferrer">View Google profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="kellyAnnModal" tabindex="-1" aria-labelledby="kellyAnnModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title fs-5 fw-bold" id="kellyAnnModalLabel">Kelly-Ann Adonis</h2>
+            <p class="text-muted mb-0">Occupational Therapist</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Individualised occupational therapy for children and adults with developmental, neurological, physical, cognitive and mental health needs. Services promote independence, life skills and participation in everyday activities, including child development and school needs, adult rehabilitation and daily functioning.</p>
+          <a href="mailto:kaoccupationaltherapy@gmail.com">kaoccupationaltherapy@gmail.com</a>
+        </div>
+        <div class="modal-footer">
+          <a href="https://share.google/lpUQavO0yt1bJsoe6" target="_blank" rel="noopener noreferrer">View Google profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="orthotistModal" tabindex="-1" aria-labelledby="orthotistModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title fs-5 fw-bold" id="orthotistModalLabel">Mr Kwandile Fetile</h2>
+            <p class="text-muted mb-0">Medical Orthotist &amp; Prosthetist</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Orthotic and prosthetic assessments and devices—including braces, foot orthoses, shoe modifications, prosthetic limbs and compression therapy—to support mobility and function. Follow-ups, adjustments, rehabilitation and patient education are also available.</p>
+        </div>
+        <div class="modal-footer justify-content-between">
+          <a href="https://www.medpages.info/sf/index.php?page=person&amp;personcode=1997102" target="_blank" rel="noopener noreferrer">View Google profile</a>
+          <a href="mailto:kwandiwefetile@gmail.com">kwandiwefetile@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="phiwekaMxiModal" tabindex="-1" aria-labelledby="phiwekaMxiModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title fs-5 fw-bold" id="phiwekaMxiModalLabel">Phiweka Mxi</h2>
+            <p class="text-muted mb-0">Speech Therapist</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Speech, language, literacy and hearing screening, plus swallowing support for children and adults, with assessment and tailored therapy.</p>
+          <a href="mailto:phiwespeechtherapy@gmail.com">phiwespeechtherapy@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="buqindlelaIsaacsModal" tabindex="-1" aria-labelledby="buqindlelaIsaacsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title fs-5 fw-bold" id="buqindlelaIsaacsModalLabel">Buqindlela &amp; Isaacs</h2>
+            <p class="text-muted mb-0">Occupational Therapists</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Personalised therapy for children and adults, including school readiness, fine and gross motor skills, sensory processing, self-care, rehabilitation, functional capacity and fitness-for-work assessments.</p>
+          <a href="mailto:buqindlelaisaacs.ot@gmail.com">buqindlelaisaacs.ot@gmail.com</a>
+        </div>
+        <div class="modal-footer">
+          <a href="https://share.google/kBlWfGa4c84WWeBkd" target="_blank" rel="noopener noreferrer">View Google profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="nqokoModal" tabindex="-1" aria-labelledby="nqokoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title fs-5 fw-bold" id="nqokoModalLabel">S.L. Nqoko</h2>
+            <p class="text-muted mb-0">Podiatrist</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Diagnosis, management and prevention of foot and lower-limb conditions, with a focus on wound care, diabetic foot care and education.</p>
+          <a href="mailto:slnqokopodiatrist@gmail.com">slnqokopodiatrist@gmail.com</a>
+        </div>
+        <div class="modal-footer">
+          <a href="https://share.google/4XYoWJRG9FSzdyNRx" target="_blank" rel="noopener noreferrer">View Google profile</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Services Section -->
+  <section id="services" class="py-5 bg-white">
+    <div class="container py-4">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold" style="color: var(--ebden-blue);">Care for the Whole Person</h2>
+        <p class="text-muted fs-5">A multidisciplinary team supporting health, wellbeing and independence.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-3"><div class="service-box h-100 text-center"><div class="icon-wrapper mb-3"><i class="bi bi-heart-pulse"></i></div><h5 class="fw-bold">Medical &amp; Preventative Care</h5><p class="text-muted mb-0">General consultations, screening, primary healthcare and diabetes education.</p></div></div>
+        <div class="col-md-6 col-lg-3"><div class="service-box h-100 text-center"><div class="icon-wrapper mb-3"><i class="bi bi-chat-heart" aria-hidden="true"></i></div><h5 class="fw-bold">Mental Wellbeing</h5><p class="text-muted mb-0">Psychiatric care and counselling psychology for individuals, couples and families.</p></div></div>
+        <div class="col-md-6 col-lg-3"><div class="service-box h-100 text-center"><div class="icon-wrapper mb-3"><i class="bi bi-person-walking" aria-hidden="true"></i></div><h5 class="fw-bold">Rehabilitation &amp; Function</h5><p class="text-muted mb-0">Physiotherapy, occupational therapy, speech therapy, podiatry and orthotic and prosthetic services.</p></div></div>
+        <div class="col-md-6 col-lg-3"><div class="service-box h-100 text-center"><div class="icon-wrapper mb-3"><i class="bi bi-egg-fried" aria-hidden="true"></i></div><h5 class="fw-bold">Nutrition</h5><p class="text-muted mb-0">Dietetic assessment and nutrition care to support health and lifestyle goals.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-5">
+    <div class="container py-4">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold mb-0" style="color: var(--ebden-blue);">Visit Ebden Medical Centre</h2>
+      </div>
+      <div class="row align-items-stretch g-4">
+        <div class="col-lg-6">
+          <div class="contact-image-frame">
+            <img src="assets/ebden-centre-about.png" class="contact-photo" alt="Ebden Medical Centre lightbox sign listing its practitioners and services">
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="contact-card h-100 p-4 p-md-5 text-center">
+            <p class="text-muted fs-5 mb-4">Contact the independent practice you need directly to enquire about appointments.</p>
+            <p class="mb-4"><i class="bi bi-geo-alt-fill me-2" style="color: var(--ebden-red);"></i>26 Ebden Street, Komani (Queenstown), Eastern Cape, 5320</p>
+            <a class="btn btn-ebden-blue rounded-pill px-4 py-2" href="https://www.google.com/maps/search/?api=1&amp;query=26+Ebden+Street%2C+Komani%2C+5320" target="_blank" rel="noopener noreferrer">
+              <i class="bi bi-map me-2"></i>Get Directions
+            </a>
+            <p class="small text-muted mt-4 mb-0">For appointments and service enquiries, please email the relevant practice listed above.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-white border-top py-4">
+    <div class="container text-center text-muted small">
+      <p class="mb-1">Ebden Medical Centre · 26 Ebden Street, Komani (Queenstown), Eastern Cape, 5320</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
